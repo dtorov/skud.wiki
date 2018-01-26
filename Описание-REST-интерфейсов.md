@@ -83,9 +83,10 @@ message - текст, сообщение для вывода<br>
 result - если не "ok", то описание ошибки<br>
 <br>
 ## Реакция на внешние события<br>
-GET: http://192.168.1.1/event?key={token}&data={"action": "letIn"}<br>
+GET: http://192.168.1.1/event?key={token}&pname=lab&data={"action": "letIn"}<br>
 Ответ: {"result": "ok"}<br>
 <br>
+pname - заданное имя платформы<br>
 data - сериализованный JSON<br>
     action - набор действий для выполнения. Задаётся в конфигурационном файле<br>
 result - если не "ok", то описание ошибки<br>
