@@ -16,7 +16,7 @@ _Далее предполагаем что адрес контроллера 19
 Ответ всегда содержит сериализованный JSON._
 ***
 ### Запрос для первоначальной конфигурации<br>
-GET: https://192.168.1.201/setup?key="token"&name="weight"&server="https://192.168.1.1:4468"<br>
+GET: https://192.168.1.201/setup/?key="token"&name="weight"&server="https://192.168.1.1:4468"<br>
 Ответ: {"result": "ok"}<br>
 <br>
 key - токен авторизации<br>
@@ -25,7 +25,7 @@ server - адрес вышестоящей СКУД<br>
 result - если не "ok", то описание ошибки<br>
 
 ### Смена ключа
-GET: https://192.168.1.201/setup/changekey?key="token"&newkey="token"<br>
+GET: https://192.168.1.201/setup/changekey/?key="token"&newkey="token"<br>
 Ответ: {"result": "ok"}<br>
 <br>
 key - токен авторизации<br>
@@ -33,34 +33,35 @@ newkey - новый токен<br>
 result - если не "ok", то описание ошибки<br>
 
 ### Проверка работоспособности
-GET: https://192.168.1.201/status?key="token"<br>
+GET: https://192.168.1.201/status/?key="token"<br>
 Ответ: {"result": "ok"}<br>
 <br>
 result - если не "ok", то описание ошибки<br>
 
 ## Работа с шлагбаумами
 ### Управление шлагбаумами
-GET: https://192.168.1.200/barrier?key="token"&b="b1"&action="open"<br>
+GET: https://192.168.1.200/barrier/?key="token"&b="b1"&action="open"<br>
 Ответ: {"result": "ok"}<br>
 <br>
 b - имя шлагбаума - b1, b2<br>
 action - действие - open, close<br>
 result - если не "ok", то описание ошибки<br>
 ### Запрос состояния
-GET: https://192.168.1.200/barrier/getstate?key="token"<br>
+GET: https://192.168.1.200/barrier/getstate/?key="token"<br>
 Ответ: {"result": "ok", "state": "11"}<br>
 <br>
 result - "error" если ошибка или неизвестное состояние. <br>
 state - два символа. Первый - состояния шлагбаума b1, второй b2. 1 - шлагбаум открыт, 0 - закрыт. <br> 
 ### Генерируемые события
 При изменении состояния шлагбаумов, контроллер отправляет в СКУД сообщение:<br>
-GET: https://192.168.1.1:4468/barrier/state?key="token"&state="11"<br>
+GET: https://192.168.1.1:4468/name/barrier/state/?key="token"&state="11"<br>
 Ответ: {"result": "ok"}<br>
 <br>
+name - имя контроллера. <br>
 state - два символа. Первый - состояния шлагбаума b1, второй b2. 1 - шлагбаум открыт, 0 - закрыт. <br>
 <br>
 ## Управление светофорами
-GET: http://192.168.1.201/setlight?key="token"&state="1111"<br>
+GET: http://192.168.1.201/setlight/?key="token"&state="1111"<br>
 Ответ: {"result": "ok"}<br>
 <br>
 state - значения светофоров в соответствии с схемой размещения. 1 - зелёный, 0 - красный<br>
@@ -68,23 +69,25 @@ result - если не "ok", то описание ошибки<br>
 <br>
 ## Датчики периметра
 ### Запрос состояния
-GET: https://192.168.1.200/sensors/getstate?key="token"<br>
+GET: https://192.168.1.200/sensors/getstate/?key="token"<br>
 Ответ: {"result": "ok", "state": "111"}<br>
 <br>
 result - "error" если ошибка или неизвестное состояние.<br>
 state - три символа, значения датчиков в соответствии с схемой размещения. 1 - луч не пересечён, 0 - пересечён. <br>
 ### Генерируемые события
 При изменении состояния любого из датчиков контроллер отправляет в СКУД сообщение:<br>
-GET: https://192.168.1.1:4468/sensors/state?key="token"&state="111"<br>
+GET: https://192.168.1.1:4468/name/sensors/state?key="token"&state="111"<br>
 Ответ: {"result": "ok"}<br>
 <br>
+name - имя контроллера. <br>
 state - три символа, значения датчиков в соответствии с схемой размещения. 1 - луч не пересечён, 0 - пересечён. <br>
 <br>
 ## Считыватели карт
 При поднесении карты к считывателю, контроллер отправляет в СКУД сообщение:<br>
-GET: https://192.168.1.1:4468/card?key="token"&reader="1"&value="079,50225"<br>
+GET: https://192.168.1.1:4468/name/card?key="token"&reader="1"&value="079,50225"<br>
 Ответ: {"result": "ok"}<br>
 <br>
+name - имя контроллера. <br>
 reader - номер считывателя в соответствии с схемой размещения <br>
 value - код приложенной карты в виде текстового сообщения в формате [три цифры серии],[5 цифр номера карты]<br>
 <br>
